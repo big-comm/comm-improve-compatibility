@@ -1,0 +1,10 @@
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = comm-improve-compatibility
+
+[Action]
+Description = Remove once the CPU pstate parameters older ISOs set
+Exec = /usr/share/libalpm/scripts/remove-iso-pstate-parameters
+When = PostTransaction
