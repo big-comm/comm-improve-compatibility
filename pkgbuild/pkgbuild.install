@@ -91,12 +91,39 @@ refresh_braille_fonts() {
     return 0
 }
 
+# comm-auto-pstate picks the CPU pstate mode at every boot. It is enabled on
+# install and on the upgrade that brings it, so an administrator's disable
+# survives later upgrades, and run again on each one, so a changed rule applies
+# without a reboot.
+start_auto_pstate() {
+    if [[ -d /run/systemd/system ]] && systemctl is-enabled --quiet comm-auto-pstate.service; then
+        systemctl start comm-auto-pstate.service
+    fi
+}
+
 post_install() {
     refresh_braille_fonts
+    systemctl enable comm-auto-pstate.service
+    start_auto_pstate
+}
+
+pre_upgrade() {
+    if [[ ! -e /usr/lib/systemd/system/comm-auto-pstate.service ]]; then
+        touch /run/comm-auto-pstate-enable
+    fi
 }
 
 post_upgrade() {
     refresh_braille_fonts
+    if [[ -e /run/comm-auto-pstate-enable ]]; then
+        rm -f /run/comm-auto-pstate-enable
+        systemctl enable comm-auto-pstate.service
+    fi
+    start_auto_pstate
+}
+
+pre_remove() {
+    systemctl disable comm-auto-pstate.service
 }
 
 post_remove() {
