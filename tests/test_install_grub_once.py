@@ -7,7 +7,9 @@ import tempfile
 import unittest
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "usr/share/libalpm/scripts/install-grub-once"
+SCRIPT = (
+    Path(__file__).resolve().parents[1] / "usr/share/libalpm/scripts/install-grub-once"
+)
 SECURE_BOOT = "sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa8c-00e098cbc137"
 MARKER = "var/lib/comm-improve-compatibility/install-grub-done"
 
@@ -43,9 +45,15 @@ class InstallGrubOnceTest(unittest.TestCase):
         var.write_bytes(bytes([6, 0, 0, 0, value]))
 
     def run_script(self):
-        env = {**os.environ, "ROOT_DIR": str(self.root), "INSTALL_GRUB": str(self.bin / "install-grub"),
-               "PATH": f"{self.bin}:{os.environ['PATH']}"}
-        return subprocess.run(["bash", str(SCRIPT)], env=env, check=True, capture_output=True, text=True)
+        env = {
+            **os.environ,
+            "ROOT_DIR": str(self.root),
+            "INSTALL_GRUB": str(self.bin / "install-grub"),
+            "PATH": f"{self.bin}:{os.environ['PATH']}",
+        }
+        return subprocess.run(
+            ["bash", str(SCRIPT)], env=env, check=True, capture_output=True, text=True
+        )
 
     def runs(self):
         return len(self.calls.read_text().splitlines()) if self.calls.exists() else 0
