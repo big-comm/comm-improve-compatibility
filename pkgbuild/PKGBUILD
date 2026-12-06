@@ -3,7 +3,7 @@
 pkgname=comm-improve-compatibility
 pkgdesc="System compatibility hooks and general improvements for BigCommunity"
 # Uncomment and edit the following lines as needed
-depends=('ttf-dejavu' 'kernel-modules-hook' 'install-grub')
+depends=('ttf-dejavu' 'kernel-modules-hook' 'install-grub' 'auto-rules-io>=26.12.06-1738')
 #makedepends=('')
 optdepends=('hplip: for HP printer support')
 #conflicts=('')
