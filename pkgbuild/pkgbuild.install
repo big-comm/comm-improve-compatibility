@@ -95,6 +95,14 @@ post_install() {
     refresh_braille_fonts
 }
 
+pre_upgrade() {
+    # Testing builds picked the pstate mode, which auto-rules-io does; disable
+    # their unit while its file, which holds [Install], exists.
+    if [[ -e /usr/lib/systemd/system/comm-auto-pstate.service ]]; then
+        systemctl disable comm-auto-pstate.service
+    fi
+}
+
 post_upgrade() {
     refresh_braille_fonts
 }

@@ -24,6 +24,12 @@ The `comm-improve-compatibility` is a utility package that brings together vario
 pamac install comm-improve-compatibility
 ```
 
+## ✅ Checks
+
+```bash
+python3 -m unittest discover -s tests
+```
+
 ## 📜 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
